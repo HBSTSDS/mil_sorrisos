@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "agnova-web-cd72c"
+  },
+  "targets": {
+    "agnova-web-cd72c": {
+      "hosting": {
+        "milsorrisos": [
+          "milsorrisos-agnova"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

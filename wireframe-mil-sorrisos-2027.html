@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wireframe Estratégico — Réveillon Mil Sorrisos 2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --wire-bg: #F4F2EE;
+    --wire-surface: #E8E4DC;
+    --wire-border: #C8C2B8;
+    --wire-dark: #2A2520;
+    --wire-mid: #7A7268;
+    --wire-light: #B8B0A4;
+    --wire-accent: #3D5A7A;
+    --wire-accent-warm: #8B6E52;
+    --wire-cta-primary: #2A2520;
+    --wire-cta-secondary: #E8E4DC;
+    --wire-section-alt: #EEE9E1;
+    --wire-note-bg: #FFF8F0;
+    --wire-note-border: #D4A57A;
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #ECEAE5;
+    font-family: var(--font-sans);
+    color: var(--wire-dark);
+    line-height: 1.5;
+  }
+
+  /* ── META HEADER (documento) ── */
+  .doc-header {
+    background: var(--wire-dark);
+    color: #E8E4DC;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .doc-header-left { display: flex; flex-direction: column; gap: 2px; }
+  .doc-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: #7A7268; font-family: var(--font-sans); }
+  .doc-title { font-size: 14px; font-weight: 500; font-family: var(--font-sans); }
+  .doc-header-right { display: flex; gap: 24px; align-items: center; }
+  .doc-tag {
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid #4A4540;
+    padding: 4px 10px;
+    color: #9A9288;
+    font-family: var(--font-sans);
+  }
+  .doc-version { font-size: 11px; color: #6A6258; font-family: var(--font-sans); }
+
+  /* ── WRAPPER ── */
+  .wireframe-wrapper {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ── INTRO CARD ── */
+  .intro-card {
+    background: var(--wire-note-bg);
+    border: 1px solid var(--wire-note-border);
+    border-left: 4px solid var(--wire-accent-warm);
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  .intro-item { display: flex; flex-direction: column; gap: 4px; }
+  .intro-label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--wire-light); }
+  .intro-value { font-size: 13px; font-weight: 500; color: var(--wire-dark); }
+
+  /* ── SECTION BLOCK ── */
+  .section-block {
+    background: var(--wire-bg);
+    border: 1px solid var(--wire-border);
+    overflow: hidden;
+  }
+
+  .section-meta {
+    background: var(--wire-dark);
+    color: #E8E4DC;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .section-num { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: #6A6258; font-family: var(--font-sans); }
+  .section-name { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; font-family: var(--font-sans); }
+  .section-goal { font-size: 10px; color: #7A7268; font-style: italic; font-family: var(--font-serif); }
+
+  .section-body { padding: 28px 28px 32px; }
+
+  /* ── ANNOTATION ── */
+  .annotation {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wire-accent);
+    border-bottom: 1px solid var(--wire-border);
+    padding-bottom: 6px;
+    margin-bottom: 16px;
+    font-family: var(--font-sans);
+  }
+
+  /* ── WIREFRAME ELEMENTS ── */
+  .wf-placeholder {
+    background: var(--wire-surface);
+    border: 1px dashed var(--wire-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--wire-light);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    position: relative;
+  }
+
+  .wf-placeholder.video {
+    height: 520px;
+    flex-direction: column;
+    gap: 12px;
+    background: #D8D2C8;
+  }
+  .wf-placeholder.video::before {
+    content: "▶";
+    font-size: 32px;
+    color: var(--wire-mid);
+    opacity: 0.4;
+  }
+  .wf-placeholder.image-full {
+    height: 280px;
+    background: var(--wire-surface);
+  }
+  .wf-placeholder.image-tall {
+    height: 360px;
+    background: var(--wire-surface);
+  }
+  .wf-placeholder.image-card {
+    height: 200px;
+    background: var(--wire-surface);
+  }
+  .wf-placeholder.image-col {
+    height: 440px;
+    background: var(--wire-surface);
+  }
+
+  /* Overlay hero */
+  .hero-frame {
+    position: relative;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(30,24,18,0.2) 0%, rgba(30,24,18,0.55) 60%, rgba(30,24,18,0.75) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 40px 48px;
+  }
+
+  .hero-nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .hero-logo-box {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+  }
+  .hero-menu {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .hero-menu-item {
+    width: 60px;
+    height: 8px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 2px;
+  }
+
+  .hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    text-align: center;
+    max-width: 640px;
+  }
+  .hero-eyebrow {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 5px 14px;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    font-family: var(--font-sans);
+  }
+  .hero-headline {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 300;
+    color: #FFFFFF;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .hero-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    max-width: 480px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .hero-microcopy {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 12px;
+  }
+  .hero-microcopy-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.38);
+    font-family: var(--font-sans);
+  }
+  .hero-microcopy-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+  }
+  .wf-btn-primary {
+    background: #FFFFFF;
+    color: var(--wire-dark);
+    padding: 14px 28px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border: none;
+    cursor: default;
+  }
+  .wf-btn-secondary {
+    background: transparent;
+    color: #FFFFFF;
+    padding: 14px 28px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    border: 1px solid rgba(255,255,255,0.45);
+    cursor: default;
+  }
+  .hero-scroll-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.4);
+    font-size: 8px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 32px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* ── SECTION 2 ── */
+  .exp-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .exp-text-col {}
+  .exp-headline {
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 300;
+    line-height: 1.25;
+    color: var(--wire-dark);
+    margin-bottom: 16px;
+  }
+  .exp-body {
+    font-size: 13px;
+    color: var(--wire-mid);
+    line-height: 1.75;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+  .exp-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .exp-card {
+    background: var(--wire-surface);
+    border: 1px solid var(--wire-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .exp-card-icon {
+    width: 20px;
+    height: 20px;
+    background: var(--wire-border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+  }
+  .exp-card-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--wire-dark);
+    font-family: var(--font-sans);
+  }
+  .exp-card-sub {
+    font-size: 9px;
+    color: var(--wire-light);
+    font-family: var(--font-sans);
+  }
+  .exp-img-col {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  /* ── SECTION 3 ── */
+  .editorial-layout {
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 48px;
+    align-items: center;
+  }
+  .editorial-img {}
+  .editorial-text-col {}
+  .editorial-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--wire-accent-warm);
+    margin-bottom: 14px;
+    font-family: var(--font-sans);
+  }
+  .editorial-headline {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    font-weight: 300;
+    line-height: 1.25;
+    margin-bottom: 18px;
+    font-style: italic;
+  }
+  .editorial-body {
+    font-size: 13px;
+    color: var(--wire-mid);
+    line-height: 1.75;
+    font-weight: 300;
+  }
+  .editorial-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--wire-accent-warm);
+    margin: 20px 0;
+  }
+
+  /* ── SECTION 4 ── */
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--wire-border);
+  }
+  .lineup-col {
+    padding: 28px 32px;
+    position: relative;
+  }
+  .lineup-col:first-child {
+    border-right: 1px solid var(--wire-border);
+  }
+  .lineup-col-img {
+    margin-bottom: 20px;
+  }
+  .lineup-col-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wire-accent);
+    margin-bottom: 8px;
+    font-family: var(--font-sans);
+  }
+  .lineup-col-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 300;
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+  .lineup-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  .lineup-tag {
+    border: 1px solid var(--wire-border);
+    padding: 5px 12px;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--wire-mid);
+    font-family: var(--font-sans);
+  }
+
+  /* ── SECTION 5 ── */
+  .extras-layout {
+    background: var(--wire-section-alt);
+    border: 1px solid var(--wire-border);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    position: relative;
+  }
+  .extras-badge {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--wire-light);
+    border: 1px solid var(--wire-border);
+    padding: 5px 14px;
+    font-family: var(--font-sans);
+  }
+  .extras-headline {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 300;
+    color: var(--wire-dark);
+    max-width: 480px;
+    line-height: 1.3;
+  }
+  .extras-body {
+    font-size: 12px;
+    color: var(--wire-mid);
+    line-height: 1.7;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .wf-btn-ghost {
+    background: transparent;
+    color: var(--wire-dark);
+    padding: 12px 28px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border: 1px solid var(--wire-dark);
+    cursor: default;
+    margin-top: 8px;
+  }
+  .extras-note {
+    font-size: 9px;
+    color: var(--wire-light);
+    letter-spacing: 0.06em;
+    font-family: var(--font-sans);
+  }
+
+  /* ── SECTION 6 (conversão) ── */
+  .conversion-frame {
+    background: var(--wire-dark);
+    padding: 64px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+  .conversion-frame::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(61,90,122,0.15) 0%, transparent 70%);
+    top: -100px;
+    left: -100px;
+    pointer-events: none;
+  }
+  .conversion-eyebrow {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #5A7A9A;
+    font-family: var(--font-sans);
+  }
+  .conversion-headline {
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 300;
+    color: #F4F0E8;
+    line-height: 1.2;
+    max-width: 520px;
+  }
+  .conversion-body {
+    font-size: 13px;
+    color: #6A7878;
+    line-height: 1.7;
+    max-width: 440px;
+    font-weight: 300;
+  }
+  .conversion-ctas {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .conv-btn-primary {
+    background: #F4F0E8;
+    color: var(--wire-dark);
+    padding: 16px 36px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    border: none;
+    cursor: default;
+  }
+  .conv-btn-secondary {
+    background: transparent;
+    color: rgba(244,240,232,0.5);
+    padding: 16px 36px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    border: 1px solid rgba(244,240,232,0.2);
+    cursor: default;
+  }
+  .conversion-footnote {
+    font-size: 9px;
+    color: #3A4848;
+    letter-spacing: 0.08em;
+    margin-top: 8px;
+    font-family: var(--font-sans);
+  }
+
+  /* ── FOOTER ── */
+  .footer-frame {
+    background: var(--wire-dark);
+    border-top: 1px solid #3A3530;
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logos {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+  }
+  .footer-logo-box {
+    background: #3A3530;
+    border: 1px solid #4A4540;
+    padding: 10px 20px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: #6A6258;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+  }
+  .footer-sep {
+    width: 1px;
+    height: 24px;
+    background: #4A4540;
+  }
+  .footer-right {
+    font-size: 9px;
+    color: #4A4540;
+    letter-spacing: 0.1em;
+    font-family: var(--font-sans);
+  }
+
+  /* ── ANNOTATION PILL ── */
+  .wf-annot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--wire-accent);
+    font-family: var(--font-sans);
+    margin-bottom: 8px;
+  }
+  .wf-annot::before {
+    content: '↳';
+    font-size: 10px;
+  }
+
+  /* ── SPEC NOTES (sidebar style) ── */
+  .spec-bar {
+    background: #FFF8F0;
+    border: 1px solid #E4D4BC;
+    border-left: 3px solid var(--wire-accent-warm);
+    padding: 14px 18px;
+    font-size: 10px;
+    color: var(--wire-accent-warm);
+    line-height: 1.6;
+    margin-top: 16px;
+    font-family: var(--font-sans);
+  }
+  .spec-bar strong {
+    font-weight: 600;
+    display: block;
+    margin-bottom: 4px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDERS / LABELS ── */
+  .flow-arrow {
+    text-align: center;
+    color: var(--wire-light);
+    font-size: 18px;
+    padding: 4px 0;
+  }
+  /* Transition rhythm strip between blocks */
+  .rhythm-strip {
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--wire-border) 20%, var(--wire-border) 80%, transparent);
+    margin: 0;
+    opacity: 0.5;
+  }
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    color: var(--wire-light);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-family: var(--font-sans);
+    margin: 4px 0;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--wire-border);
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ── DOC HEADER ── -->
+<div class="doc-header">
+  <div class="doc-header-left">
+    <span class="doc-label">Documento interno · AG. PPlural + AG. Nova</span>
+    <span class="doc-title">Wireframe Estratégico — Réveillon Mil Sorrisos 2027</span>
+  </div>
+  <div class="doc-header-right">
+    <span class="doc-tag">Uso interno</span>
+    <span class="doc-tag">Pré-design</span>
+    <span class="doc-version">Rev. 03 · Mai 2026</span>
+  </div>
+</div>
+
+<div class="wireframe-wrapper">
+
+  <!-- INTRO -->
+  <div class="intro-card">
+    <div class="intro-item">
+      <span class="intro-label">Produto</span>
+      <span class="intro-value">Landing Page — Réveillon Mil Sorrisos 2027</span>
+    </div>
+    <div class="intro-item">
+      <span class="intro-label">Objetivo principal</span>
+      <span class="intro-value">Captação de leads via WhatsApp + conversão de ingressos</span>
+    </div>
+    <div class="intro-item">
+      <span class="intro-label">Entregável</span>
+      <span class="intro-value">Wireframe estrutural · escopo UX · fluxo de conversão</span>
+    </div>
+  </div>
+
+  <!-- Referências visuais identificadas -->
+  <div style="background:#F0EDE7; border:1px solid var(--wire-border); padding:16px 28px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px;">
+    <div>
+      <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-light); margin-bottom:6px; font-family:var(--font-sans);">Paleta cromática identificada</div>
+      <div style="display:flex; gap:6px; align-items:center;">
+        <div style="width:18px; height:18px; background:#D4621A; border-radius:2px;" title="Âmbar do pôr do sol / palco"></div>
+        <div style="width:18px; height:18px; background:#5BC4C0; border-radius:2px;" title="Turquesa das piscinas naturais"></div>
+        <div style="width:18px; height:18px; background:#E8D5A0; border-radius:2px;" title="Areia / palha quente"></div>
+        <div style="width:18px; height:18px; background:#2A4A6A; border-radius:2px;" title="Azul noturno / céu tardio"></div>
+        <div style="width:18px; height:18px; background:#F5EFE0; border-radius:2px; border:1px solid var(--wire-border);" title="Off-white areia"></div>
+        <div style="font-size:9px; color:var(--wire-light); font-family:var(--font-sans); margin-left:4px;">→ usar como referência para design final</div>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-light); margin-bottom:6px; font-family:var(--font-sans);">Logo do evento</div>
+      <div style="font-size:11px; color:var(--wire-dark); font-family:var(--font-sans);">Sol estilizado + "mil sorrisos" cursivo orgânico · tom artesanal-brasileiro · não usar versão bold/rígida</div>
+    </div>
+    <div>
+      <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-light); margin-bottom:6px; font-family:var(--font-sans);">Logos agências (confirmados)</div>
+      <div style="font-size:11px; color:var(--wire-dark); font-family:var(--font-sans);">"AG. PPLURAL" caps serif · "nova" minúsculo em caixa quadrada · aplicar no rodapé conforme material fornecido</div>
+    </div>
+    <div>
+      <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-light); margin-bottom:6px; font-family:var(--font-sans);">Direção cinematográfica</div>
+      <div style="font-size:11px; color:var(--wire-dark); font-family:var(--font-sans);">Closes sensoriais · silhuetas contra pôr do sol · aéreo dos recifes · instalações na praia · luz dourada nordestina</div>
+    </div>
+  </div>
+
+  <!-- ────────────────── BLOCO 1: HERO ────────────────── -->
+  <div class="section-divider">Bloco 01</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">01 / 07</span>
+      <span class="section-name">Header / Hero Section</span>
+      <span class="section-goal">Impacto emocional imediato · primeira dobra</span>
+    </div>
+    <div class="section-body">
+      <div class="annotation">Elemento principal · vídeo cinematográfico fullscreen</div>
+
+      <div class="hero-frame">
+        <div class="wf-placeholder video" style="background:#1A1208;">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:16px; text-align:center; max-width:520px; padding:24px;">
+            <div style="font-size:24px; color:rgba(200,160,80,0.3);">▶</div>
+            <div style="font-size:10px; letter-spacing:0.14em; color:rgba(200,160,100,0.6); text-transform:uppercase; font-family:var(--font-sans);">Vídeo Cinematográfico Fullscreen</div>
+            <div style="width:1px; height:20px; background:rgba(200,160,80,0.2);"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; text-align:left;">
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 1 · Silhueta contra pôr do sol alaranjado / braços abertos no mar</div>
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 2 · Close mãos na areia branca · pulseiras douradas · luz quente</div>
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 3 · Palco Mil Sorrisos iluminado · fogos · crowd de branco · palmas</div>
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 4 · Drone aéreo recifes turquesa · catamarãs · luz do meio-dia</div>
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 5 · Palmeiras contra céu azul intenso · cenário do evento na praia</div>
+              <div style="font-size:9px; color:rgba(200,160,100,0.45); font-family:var(--font-sans); letter-spacing:0.06em; padding:8px; border:1px solid rgba(200,160,80,0.1);">Take 6 · Instalação "Chega Sorrindo" no coqueiro · mar ao fundo · crepúsculo</div>
+            </div>
+            <div style="font-size:8px; color:rgba(200,160,100,0.3); letter-spacing:0.1em; text-transform:uppercase; font-family:var(--font-sans);">Duração sugerida: 20–30s em loop · corte seco entre takes · sem transição dissolvida</div>
+          </div>
+        </div>
+        <div class="hero-overlay">
+          <!-- NAV -->
+          <div class="hero-nav">
+            <div class="hero-logo-box">☀ mil sorrisos <span style="font-size:8px; opacity:0.5;">· logo svg</span></div>
+            <div class="hero-menu">
+              <div class="hero-menu-item"></div>
+              <div class="hero-menu-item"></div>
+              <div class="hero-menu-item"></div>
+              <div class="hero-menu-item" style="width:40px; background:rgba(255,255,255,0.4);"></div>
+            </div>
+          </div>
+
+          <!-- CONTEÚDO CENTRALIZADO -->
+          <div class="hero-content">
+            <div class="hero-eyebrow">Japaratinga · Alagoas · 2027</div>
+            <div class="hero-headline">Réveillon<br>Mil Sorrisos<br>2027</div>
+            <div class="hero-sub">Uma semana de festas, experiências, conexões e histórias no paraíso. Curadoria e comunidade por AG. PPlural + AG. Nova.</div>
+            <div class="hero-ctas">
+              <div class="wf-btn-primary">Entrar no grupo exclusivo</div>
+              <div class="wf-btn-secondary">Comprar ingresso</div>
+            </div>
+            <div class="hero-microcopy">
+              <span class="hero-microcopy-item">Acesso antecipado</span>
+              <span class="hero-microcopy-dot"></span>
+              <span class="hero-microcopy-item">Condições especiais</span>
+              <span class="hero-microcopy-dot"></span>
+              <span class="hero-microcopy-item">Vagas limitadas</span>
+            </div>
+          </div>
+
+          <!-- SCROLL HINT -->
+          <div class="hero-scroll-hint">
+            <div class="scroll-line"></div>
+            <span>scroll</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <strong>Notas de especificação · Bloco 01 — referências visuais confirmadas</strong>
+        Vídeo: sequência de 6 takes identificados no material do @reveillonmilsorrisos — priorizar silhueta contra pôr do sol (take 1) como frame de abertura para impacto imediato. · Overlay: gradiente escuro âmbar/marrom (não azul frio) alinhado à paleta quente do evento · tons #1A1208 → transparente. · Logo: versão SVG do sol estilizado + "mil sorrisos" cursivo — posicionar no canto esquerdo sem box rígido no design final. · Menu: 3 links de âncora + CTA fantasma discreto à direita. · Microcopy: 3 itens, 9px, opacidade 38%, separados por ponto centrado. · Scroll hint: linha descendente animada + "scroll" em caixa baixa.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 2: A EXPERIÊNCIA ────────────────── -->
+  <div class="section-divider">Bloco 02</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">02 / 07</span>
+      <span class="section-name">A Experiência</span>
+      <span class="section-goal">Vender emoção e atmosfera · conexão com o evento</span>
+    </div>
+    <div class="section-body">
+      <div class="annotation">Grid editorial · texto institucional + cards resumidos + imagem lifestyle</div>
+
+      <div class="exp-layout">
+        <div class="exp-text-col">
+          <div class="exp-headline">O Mil Sorrisos vai muito além das festas.</div>
+          <div class="exp-body">
+            É sobre viver uma semana inteira cercado de música, encontros, experiências, pessoas incríveis e uma energia que transforma o verão em memória.<br><br>
+            Nossa proposta é reunir uma comunidade que viva tudo isso junto, antes, durante e depois das festas.
+          </div>
+
+          <div class="exp-cards">
+            <div class="exp-card">
+              <div class="exp-card-icon">◇</div>
+              <div class="exp-card-label">Open bar premium</div>
+              <div class="exp-card-sub">Toda a experiência inclusa</div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-card-icon">♪</div>
+              <div class="exp-card-label">Maiores atrações</div>
+              <div class="exp-card-sub">Line-up nacional de referência</div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-card-icon">✦</div>
+              <div class="exp-card-label">Experiências exclusivas</div>
+              <div class="exp-card-sub">Curadoria da comunidade NP</div>
+            </div>
+            <div class="exp-card">
+              <div class="exp-card-icon">~</div>
+              <div class="exp-card-label">Praias paradisíacas</div>
+              <div class="exp-card-sub">Maragogi · Japaratinga</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exp-img-col">
+          <div class="wf-placeholder image-full" style="height:220px; flex-direction:column; gap:6px; background:#C8D8D0;">
+            <span style="font-size:9px; letter-spacing:0.08em; text-align:center; padding:0 16px;">Foto vertical · pessoa caminhando nas pedras à beira-mar · luz natural · céu azul nordestino · tom sereno</span>
+          </div>
+          <div class="wf-placeholder image-full" style="height:160px; flex-direction:column; gap:6px; background:#D4C8A0;">
+            <span style="font-size:9px; letter-spacing:0.08em; text-align:center; padding:0 16px;">Foto horizontal · close mãos na areia com pulseiras douradas · luz quente · detalhes sensoriais</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <strong>Notas de especificação · Bloco 02 — referências visuais confirmadas</strong>
+        Imagem 1 (vertical, h:220): usar frame do Reel com pessoa caminhando nas pedras à beira-mar — tom azul/natural, sereno. · Imagem 2 (horizontal, h:160): usar close das mãos na areia com pulseiras douradas — foco sensorial, luz quente âmbar. · Ambas devem ter tratamento de cor consistente com a paleta identificada: turquesa frio nas águas, âmbar quente na luz. · Grid 60/40 desktop; stack mobile: texto → imagens empilhadas.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 3: POR QUE VIAJAR COM A NP ────────────────── -->
+  <div class="section-divider">Bloco 03</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">03 / 07</span>
+      <span class="section-name">Por que viajar com a NP</span>
+      <span class="section-goal">Diferencial do projeto · exclusividade · editorial premium</span>
+    </div>
+    <div class="section-body">
+      <div class="annotation">Layout editorial invertido · imagem ampla + texto lateral · sensação de exclusividade</div>
+
+      <div class="editorial-layout">
+        <div class="wf-placeholder image-tall" style="background:#B8C8C0; flex-direction:column; gap:8px; padding:16px; text-align:center;">
+          <span style="font-size:9px; letter-spacing:0.08em; color:#5A7A68; padding:0 8px;">Foto ampla · cenário do evento na praia · estrutura de palha/bambu entre palmeiras · luz do entardecer · azul e dourado</span>
+          <span style="font-size:8px; letter-spacing:0.06em; color:#8AAAA0; font-style:italic;">Ref: frame do Reel com cenário de palco/arcos orgânicos na areia entre coqueiros — céu azul intenso</span>
+        </div>
+        <div class="editorial-text-col">
+          <div class="editorial-eyebrow">AG. PPlural + AG. Nova</div>
+          <div class="editorial-headline">"Uma experiência além do ingresso."</div>
+          <div class="editorial-divider"></div>
+          <div class="editorial-body">
+            Além do acesso às festas, criamos ativações, experiências, encontros e benefícios exclusivos para nossa comunidade durante toda a semana do Réveillon.<br><br>
+            Tudo pensado para transformar a viagem em algo muito maior do que apenas ir para um evento.
+          </div>
+          <div class="editorial-divider" style="margin-top: 28px;"></div>
+          <div style="font-size:10px; color:var(--wire-light); letter-spacing:0.06em; font-family:var(--font-sans);">
+            Curadoria · Comunidade · Experiência
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <strong>Notas de especificação · Bloco 03 — referências visuais confirmadas</strong>
+        Imagem: usar frame do cenário do evento na praia — estruturas orgânicas de palha/bambu entre palmeiras, luz do entardecer com dourado e azul profundo. Exatamente a atmosfera do @reveillonmilsorrisos. · Composição 55/45 imagem-texto. · Fundo desta seção levemente mais quente que Bloco 02 — sugerir calor nordestino. · Headline em itálico serif mantida — tom de confidência, não de venda. · Divisor âmbar/caramelo separa eyebrow do corpo.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 4: O LUGAR / O MOMENTO ────────────────── -->
+  <div class="section-divider">Bloco 04</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">04 / 07</span>
+      <span class="section-name">O Lugar / O Momento</span>
+      <span class="section-goal">Despertar desejo · escapismo · verão dos sonhos · energia do Nordeste</span>
+    </div>
+    <div class="section-body">
+      <div class="annotation">Headline aspiracional · imagens grandiosas · narrativa sensorial · dois universos que se completam</div>
+
+      <!-- Headline aspiracional acima do grid -->
+      <div style="text-align:center; margin-bottom:32px; padding-bottom:28px; border-bottom:1px solid var(--wire-border);">
+        <div style="font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--wire-accent-warm); margin-bottom:12px; font-family:var(--font-sans);">Japaratinga · Alagoas · Nordeste do Brasil</div>
+        <div style="font-family:var(--font-serif); font-size:32px; font-weight:300; line-height:1.2; color:var(--wire-dark); margin-bottom:14px; font-style:italic;">Existe um lugar onde o verão<br>não termina quando o sol se põe.</div>
+        <div style="font-size:13px; color:var(--wire-mid); font-weight:300; font-family:var(--font-sans); max-width:520px; margin:0 auto; line-height:1.7;">Água morna, areia branca, música que começa na praia e vai até o amanhecer. O Nordeste brasileiro em sua versão mais generosa.</div>
+      </div>
+
+      <div class="lineup-grid">
+        <div class="lineup-col">
+          <div class="lineup-col-img">
+            <div class="wf-placeholder image-card" style="height:240px; background:#7ABFB8; flex-direction:column; gap:8px; padding:12px; text-align:center;">
+              <span style="font-size:9px; color:#2A6A65; letter-spacing:0.07em;">Foto aérea drone · piscinas naturais de Maragogi · água turquesa · recifes e catamarãs · pessoas no mar cristalino</span>
+              <span style="font-size:8px; color:#5A9A95; font-style:italic;">Ref: exata — drone aéreo fornecido com barcos e banhistas nas piscinas naturais</span>
+            </div>
+          </div>
+          <div class="lineup-col-eyebrow">O Destino</div>
+          <div class="lineup-col-title">Maragogi /<br>Japaratinga</div>
+          <div style="font-size:12px; color:var(--wire-mid); line-height:1.75; font-weight:300; font-family:var(--font-sans); font-style:italic; margin-bottom:12px;">"O Caribe que é nosso."</div>
+          <div style="font-size:12px; color:var(--wire-mid); line-height:1.65; font-weight:300; font-family:var(--font-sans);">Praias de água cristalina, recifes naturais, hospitalidade do Nordeste e uma logística que transforma a chegada em parte da experiência.</div>
+          <div class="lineup-tags">
+            <div class="lineup-tag">Caribe Brasileiro</div>
+            <div class="lineup-tag">Água Cristalina</div>
+            <div class="lineup-tag">Pôr do Sol</div>
+            <div class="lineup-tag">Nordeste</div>
+          </div>
+        </div>
+
+        <div class="lineup-col">
+          <div class="lineup-col-img">
+            <div class="wf-placeholder image-card" style="height:240px; background:#7A4A28; flex-direction:column; gap:8px; padding:12px; text-align:center;">
+              <span style="font-size:9px; color:#E8C080; letter-spacing:0.07em;">Foto noturna · palco Mil Sorrisos iluminado em âmbar/laranja · arcos orgânicos de palha · fogos · crowd vestido de branco</span>
+              <span style="font-size:8px; color:#C89850; font-style:italic;">Ref: exata — foto do palco com estrutura característica, logo iluminado, pôr do sol dourado ao fundo</span>
+            </div>
+          </div>
+          <div class="lineup-col-eyebrow">O Evento</div>
+          <div class="lineup-col-title">Mil Sorrisos<br>Réveillon</div>
+          <div style="font-size:12px; color:var(--wire-mid); line-height:1.75; font-weight:300; font-family:var(--font-sans); font-style:italic; margin-bottom:12px;">"Uma virada de ano que começa dias antes."</div>
+          <div style="font-size:12px; color:var(--wire-mid); line-height:1.65; font-weight:300; font-family:var(--font-sans);">Open bar, artistas que definem gerações, e uma atmosfera que só existe aqui. O Réveillon que o Brasil escolheu como referência.</div>
+          <div class="lineup-tags">
+            <div class="lineup-tag">Open Bar</div>
+            <div class="lineup-tag">Artistas Nacionais</div>
+            <div class="lineup-tag">Energia Coletiva</div>
+            <div class="lineup-tag">Tradição</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-bar">
+        <strong>Notas de especificação · Bloco 04 — referências visuais confirmadas</strong>
+        Coluna esquerda (destino): usar foto aérea de drone das piscinas naturais de Maragogi — imagem fornecida com catamarãs, banhistas e água turquesa. Tom de fundo do placeholder: #7ABFB8. · Coluna direita (evento): usar foto do palco iluminado com estrutura orgânica característica, crowd de branco, pôr do sol ao fundo — imagens fornecidas. Tom de fundo do placeholder: âmbar escuro. · As duas fotos juntas contam a história completa: dia na praia → noite no palco. · Headline em itálico acima do grid: âncora emocional antes da informação. · Frases internas em itálico reforçam pertencimento sem dados frios.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 5: EXPERIÊNCIAS EXTRAS ────────────────── -->
+  <div class="section-divider">Bloco 05</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">05 / 07</span>
+      <span class="section-name">Experiências Extras</span>
+      <span class="section-goal">Complementar · discreto · experiências paralelas da comunidade NP</span>
+    </div>
+    <div class="section-body">
+      <div class="annotation">Bloco coadjuvante · CTA secundário WhatsApp · posicionamento discreto</div>
+
+      <div class="extras-layout">
+        <div class="extras-badge">Exclusivo — Comunidade NP</div>
+        <div class="extras-headline">Experiências exclusivas para parte da comunidade NP.</div>
+        <div class="extras-body">
+          Além da experiência oficial do evento, teremos algumas ativações e experiências paralelas pensadas para pessoas da nossa comunidade, incluindo formatos especiais de hospedagem, encontros, ações com marcas e experiências privadas ao longo da semana.
+        </div>
+        <div class="wf-btn-ghost">Falar com nosso time</div>
+        <div class="extras-note">→ Direciona para WhatsApp comercial · experiências + hospedagem</div>
+      </div>
+
+      <div class="spec-bar">
+        <strong>Notas de especificação · Bloco 05</strong>
+        Bloco visualmente menor e mais discreto que os anteriores — proposital. · Fundo off-white levemente diferenciado; sem imagens de destaque. · CTA ghost (não preenchido) reforça caráter secundário. · A pousada NÃO é o foco — apenas menção a "formatos especiais de hospedagem". · Texto centralizado, máximo 480px de largura, muito respiro vertical.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 6: CONVERSÃO FINAL ────────────────── -->
+  <div class="section-divider">Bloco 06</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">06 / 07</span>
+      <span class="section-name">Conversão Final</span>
+      <span class="section-goal">Fechamento por pertencimento · "o réveillon começa antes da virada" · conversão coletiva</span>
+    </div>
+    <div class="section-body" style="padding:0">
+      <div class="annotation" style="padding:20px 28px 0; margin-bottom:0">Bloco escuro de fechamento · CTA duplo destacado · sensação de pertencimento</div>
+
+      <div class="conversion-frame">
+        <div class="conversion-eyebrow">Comunidade NP · Réveillon 2027</div>
+        <div class="conversion-headline">O Réveillon começa<br>antes da virada.</div>
+        <div class="conversion-body">
+          Quem faz parte da nossa comunidade já está dentro. Informações antecipadas, experiências exclusivas e uma semana inteira vivendo o Mil Sorrisos junto — do primeiro dia ao amanhecer do ano novo.
+        </div>
+        <div class="conversion-ctas">
+          <div class="conv-btn-primary">Fazer parte da comunidade</div>
+          <div class="conv-btn-secondary">Comprar ingresso</div>
+        </div>
+        <div class="conversion-footnote">A experiência começa na conversa · acesso antecipado para quem entra agora</div>
+      </div>
+
+      <div class="spec-bar" style="margin:0; border:none; border-top:1px solid #E4D4BC;">
+        <strong>Notas de especificação · Bloco 06</strong>
+        Headline reformulada: "O Réveillon começa antes da virada" — pertencimento temporal, não apenas grupo. · Corpo trocado de lista de benefícios para narrativa coletiva ("vivendo junto", "do primeiro dia ao amanhecer"). · CTA primário reformulado: "Fazer parte da comunidade" — entrada para experiência, não cadastro. · Footnote sublinha que a experiência começa agora, reforçando acesso antecipado sem usar "vagas limitadas" de forma apelativa. · Fundo escuro mantido — ruptura visual, fechamento cinematográfico.
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-arrow">↓</div>
+
+  <!-- ────────────────── BLOCO 7: RODAPÉ ────────────────── -->
+  <div class="section-divider">Bloco 07</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">07 / 07</span>
+      <span class="section-name">Rodapé</span>
+      <span class="section-goal">Encerramento limpo · identidade das agências · minimalismo</span>
+    </div>
+    <div class="section-body" style="padding:0">
+      <div class="annotation" style="padding:20px 28px 0">Clean · discreto · apenas logos institucionais</div>
+
+      <div class="footer-frame">
+        <div class="footer-logos">
+          <div class="footer-logo-box" style="letter-spacing:0.08em; font-size:11px; font-weight:500;">AG. PPLURAL</div>
+          <div class="footer-sep"></div>
+          <div style="background:#3A3530; border:1px solid #4A4540; padding:10px 20px; display:flex; align-items:center; gap:2px;">
+            <span style="font-size:11px; letter-spacing:0.02em; color:#6A6258; font-family:var(--font-sans);">no</span><span style="font-size:11px; font-weight:700; color:#6A6258; font-family:var(--font-sans); letter-spacing:0.08em;">va</span>
+          </div>
+        </div>
+        <div class="footer-right">Réveillon Mil Sorrisos 2027 · Japaratinga · AL</div>
+      </div>
+      <div class="spec-bar" style="margin:0; border:none; border-top:1px solid #E4D4BC;">
+        <strong>Notas de especificação · Bloco 07 — logos confirmados</strong>
+        "AG. PPLURAL": caps, serifado, letra-espacamento generoso — conforme material fornecido. · "nova": lowercase, peso variável (no+va), caixa quadrada — conforme material fornecido. · Ambos sobre fundo escuro, separados por linha vertical discreta. · Localização do evento à direita em caps pequeno, opacidade reduzida.
+      </div>
+    </div>
+  </div>
+
+  <!-- ── PAINEL DE REFERÊNCIAS FOTOGRÁFICAS ── -->
+  <div class="section-divider" style="margin-top:24px">Referências fotográficas mapeadas</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">—</span>
+      <span class="section-name">Banco de Imagens Identificadas</span>
+      <span class="section-goal">Mapeamento do material real para uso no design final</span>
+    </div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#7ABFB8; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#1A5A55; letter-spacing:0.06em; text-align:center; padding:0 12px;">Drone aéreo · piscinas naturais turquesa · catamarãs</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Maragogi — Recifes</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Bloco 04 · coluna destino</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#8B6A30; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#F0C870; letter-spacing:0.06em; text-align:center; padding:0 12px;">Palco iluminado · arcos de palha · crowd branco · pôr do sol</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Palco Mil Sorrisos — Noturno</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Bloco 04 · coluna evento + Hero vídeo</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#5A7A90; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#C8E0F0; letter-spacing:0.06em; text-align:center; padding:0 12px;">Silhueta contra pôr do sol · braços abertos · no mar</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Lifestyle — Silhueta Sunset</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Hero vídeo (frame abertura) + Bloco 02</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#C8A870; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#6A3A10; letter-spacing:0.06em; text-align:center; padding:0 12px;">Close mãos na areia · pulseiras douradas · luz âmbar quente</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Lifestyle — Detalhes Sensoriais</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Bloco 02 · imagem h:160 + Hero vídeo take 2</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#6A90A0; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#C8E8F0; letter-spacing:0.06em; text-align:center; padding:0 12px;">Instalação "Chega Sorrindo" no coqueiro · mar ao fundo · luz suave</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Instalação de Praia</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Hero vídeo take 6 · tom editorial opcional</div>
+          </div>
+        </div>
+
+        <div style="border:1px solid var(--wire-border); overflow:hidden;">
+          <div style="background:#4A8060; height:80px; display:flex; align-items:center; justify-content:center;">
+            <span style="font-size:9px; color:#B0E0C0; letter-spacing:0.06em; text-align:center; padding:0 12px;">Cenário do evento · palmeiras · estruturas orgânicas · céu azul nordestino</span>
+          </div>
+          <div style="padding:10px 12px; background:var(--wire-bg);">
+            <div style="font-size:9px; font-weight:600; color:var(--wire-dark); margin-bottom:3px; font-family:var(--font-sans);">Cenário — Vista da Praia</div>
+            <div style="font-size:8px; color:var(--wire-light); font-family:var(--font-sans);">Uso: Bloco 03 · imagem editorial ampla</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FLUXO DE CONVERSÃO SUMMARY ── -->
+  <div class="section-divider" style="margin-top:24px">Diagrama de fluxo</div>
+
+  <div class="section-block">
+    <div class="section-meta">
+      <span class="section-num">—</span>
+      <span class="section-name">Fluxo de Conversão da Página</span>
+      <span class="section-goal">Resumo estratégico de UX</span>
+    </div>
+    <div class="section-body">
+      <div style="display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; align-items:center; text-align:center; margin-bottom:24px;">
+        <div style="background:var(--wire-surface); border:1px solid var(--wire-border); padding:14px 8px; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-sans); color:var(--wire-dark);">Hero<br><span style="color:var(--wire-light); font-size:8px;">impacto</span></div>
+        <div style="color:var(--wire-light); font-size:12px;">→</div>
+        <div style="background:var(--wire-surface); border:1px solid var(--wire-border); padding:14px 8px; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-sans); color:var(--wire-dark);">Experiência<br><span style="color:var(--wire-light); font-size:8px;">emoção</span></div>
+        <div style="color:var(--wire-light); font-size:12px;">→</div>
+        <div style="background:var(--wire-surface); border:1px solid var(--wire-border); padding:14px 8px; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-sans); color:var(--wire-dark);">Diferencial<br><span style="color:var(--wire-light); font-size:8px;">confiança</span></div>
+        <div style="color:var(--wire-light); font-size:12px;">→</div>
+        <div style="background:var(--wire-dark); border:1px solid var(--wire-dark); padding:14px 8px; font-size:9px; letter-spacing:0.06em; text-transform:uppercase; font-family:var(--font-sans); color:#E8E4DC;">Pertencimento<br><span style="color:#5A6A6A; font-size:8px;">comunidade</span></div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:8px;">
+        <div style="background:var(--wire-note-bg); border:1px solid var(--wire-note-border); padding:16px 20px;">
+          <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-accent-warm); margin-bottom:8px; font-family:var(--font-sans);">CTA Primário</div>
+          <div style="font-size:12px; font-weight:500; margin-bottom:4px; font-family:var(--font-sans);">Fazer parte da comunidade</div>
+          <div style="font-size:10px; color:var(--wire-mid); font-family:var(--font-sans);">Aparece no Hero (variação) + Conversão Final · Direciona para grupo WhatsApp · tom de pertencimento, não de cadastro</div>
+        </div>
+        <div style="background:var(--wire-note-bg); border:1px solid var(--wire-note-border); padding:16px 20px;">
+          <div style="font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--wire-accent-warm); margin-bottom:8px; font-family:var(--font-sans);">CTA Secundário</div>
+          <div style="font-size:12px; font-weight:500; margin-bottom:4px; font-family:var(--font-sans);">Comprar ingresso</div>
+          <div style="font-size:10px; color:var(--wire-mid); font-family:var(--font-sans);">Aparece no Hero + Conversão Final · Direciona para página de venda externa · sempre ghost/secundário</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /wireframe-wrapper -->
+
+</body>
+</html>
